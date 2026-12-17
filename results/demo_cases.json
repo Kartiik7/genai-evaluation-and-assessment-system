@@ -1,0 +1,310 @@
+{
+  "project": "GenAI Evaluation and Assessment System",
+  "dataset": "Mohler Short Answer Grading Dataset (C++ Data Structures & Fundamentals)",
+  "metrics_summary": {
+    "peak_qwk_model": "LLM Rubric",
+    "peak_qwk": 0.748,
+    "peak_mae": 0.591,
+    "baseline_best_qwk_model": "MiniLM (Calibrated)",
+    "baseline_best_qwk": 0.400,
+    "baseline_best_mae": 0.781,
+    "models_evaluated": [
+      { "name": "LLM Rubric", "qwk": 0.748, "mae": 0.591, "type": "genai", "color": "#d91b42" },
+      { "name": "LLM Direct", "qwk": 0.745, "mae": 0.647, "type": "genai", "color": "#d91b42" },
+      { "name": "LLM RAG+Rubric", "qwk": 0.716, "mae": 0.637, "type": "genai", "color": "#d91b42" },
+      { "name": "LLM RAG", "qwk": 0.677, "mae": 0.708, "type": "genai", "color": "#d91b42" },
+      { "name": "MiniLM (Calibrated)", "qwk": 0.400, "mae": 0.781, "type": "baseline", "color": "#4a5d6e" },
+      { "name": "MPNet (Calibrated)", "qwk": 0.369, "mae": 0.800, "type": "baseline", "color": "#4a5d6e" },
+      { "name": "TF-IDF (Calibrated)", "qwk": 0.163, "mae": 0.870, "type": "baseline", "color": "#4a5d6e" }
+    ]
+  },
+  "demo_cases": [
+    {
+      "case_id": "case_1",
+      "row_id": "dev_002",
+      "question_id": "7.3",
+      "theme": "High Agreement / Semantic Paraphrase",
+      "evaluator_note": "Demonstrates robustness to paraphrasing without verbatim memorization. All semantic models and LLMs agree with full credit, but lexical TF-IDF penalizes due to wording variations.",
+      "question": "What is the main advantage of arrays over linked lists?",
+      "reference_answer": "The elements in an array can be accessed directly (as opposed to linked lists, which require iterative traversal).",
+      "student_answer": "In arrays you have direct access to each element, but in linked lists you have to traverse the list up to the element that you need.",
+      "human_score": 5.0,
+      "comparison_table": [
+        { "model": "LLM Rubric", "predicted_score": 5.0, "error": 0.0, "category": "GenAI" },
+        { "model": "LLM Direct", "predicted_score": 5.0, "error": 0.0, "category": "GenAI" },
+        { "model": "LLM RAG+Rubric", "predicted_score": 5.0, "error": 0.0, "category": "GenAI" },
+        { "model": "LLM RAG", "predicted_score": 5.0, "error": 0.0, "category": "GenAI" },
+        { "model": "MiniLM (Calibrated)", "predicted_score": 4.81, "error": -0.19, "category": "Baseline Embedding" },
+        { "model": "MPNet (Calibrated)", "predicted_score": 4.75, "error": -0.25, "category": "Baseline Embedding" },
+        { "model": "TF-IDF (Calibrated)", "predicted_score": 3.81, "error": -1.19, "category": "Lexical Baseline" }
+      ],
+      "retrieved_context": [
+        {
+          "chunk_id": "linked_lists_000",
+          "title": "Linked Lists Fundamentals",
+          "snippet": "A linked list is a linear data structure consisting of nodes where each node contains data and a pointer to the next node. Unlike contiguous arrays, elements cannot be accessed by index directly in O(1) time; access requires iterative sequential traversal starting from the head pointer."
+        },
+        {
+          "chunk_id": "linked_lists_001",
+          "title": "Linked Lists vs Arrays",
+          "snippet": "Arrays provide constant time O(1) direct access via index arithmetic. Linked lists provide efficient dynamic insertions and deletions in O(1) time once a node is located, but incur traversal overhead O(n) for random access."
+        }
+      ],
+      "individual_outputs": {
+        "tfidf_calibrated": {
+          "score": 3.81,
+          "cosine_similarity": 0.63,
+          "analysis": "Penalized because student wrote 'up to the element that you need' rather than using 'iterative' or 'as opposed to'. Demonstrates lexical fragility."
+        },
+        "mpnet_calibrated": {
+          "score": 4.75,
+          "cosine_similarity": 0.81,
+          "analysis": "High semantic vector alignment between 'direct access' and 'traverse the list'."
+        },
+        "minilm_calibrated": {
+          "score": 4.81,
+          "cosine_similarity": 0.83,
+          "analysis": "Accurately maps student's paraphrase into embedding space."
+        },
+        "llm_rag": {
+          "score": 5.0,
+          "reasoning": "The student answer captures the exact core advantage stated in the reference answer and verified in course notes: direct element indexing in arrays versus sequential traversal in linked lists."
+        },
+        "llm_direct": {
+          "score": 5.0,
+          "reasoning": "The student answer accurately identifies direct access in arrays and iterative traversal in linked lists, matching all key points of the reference answer."
+        },
+        "llm_rag_rubric": {
+          "score": 5.0,
+          "criterion_scores": {
+            "correctness": 5.0,
+            "completeness": 5.0,
+            "relevance": 5.0,
+            "understanding": 5.0,
+            "clarity": 5.0
+          },
+          "strengths": [
+            "Accurately identifies direct access as the main advantage of arrays.",
+            "Clearly contrasts arrays with linked lists by noting the necessity of traversal for the latter."
+          ],
+          "missing_concepts": [],
+          "errors": [],
+          "feedback": "Excellent response! You correctly identified that arrays provide direct access to elements while linked lists require sequential traversal.",
+          "reasoning": "The student's answer captures all key elements of the reference answer accurately and clearly."
+        },
+        "llm_rubric": {
+          "score": 5.0,
+          "criterion_scores": {
+            "correctness": 5.0,
+            "completeness": 5.0,
+            "relevance": 5.0,
+            "understanding": 5.0,
+            "clarity": 5.0
+          },
+          "strengths": [
+            "Accurately identifies direct access as the main advantage of arrays.",
+            "Clearly contrasts arrays with linked lists by noting the necessity of traversal for the latter."
+          ],
+          "missing_concepts": [],
+          "errors": [],
+          "feedback": "Excellent response! You correctly identified that arrays provide direct access to elements while linked lists require sequential traversal.",
+          "reasoning": "The student's answer captures all key elements of the reference answer accurately and clearly."
+        }
+      }
+    },
+    {
+      "case_id": "case_2",
+      "row_id": "dev_006",
+      "question_id": "12.6",
+      "theme": "Conceptual Inversion / Keyword Trap (Baselines Fail)",
+      "evaluator_note": "Benchmark failure case for embedding baselines. The student writes 'first in last out' (FILO/stack) instead of 'first in first out' (FIFO/queue). Because the student uses high-frequency vocabulary, baselines predict 3.3 to 3.9 out of 5, whereas LLM reasoning correctly detects the factual contradiction and awards 1.0.",
+      "question": "What is a queue?",
+      "reference_answer": "A data structure that stores elements following the first in first out principle. The main operations in a queue are enqueue and dequeue.",
+      "student_answer": "like a linked list except it is first in last out",
+      "human_score": 2.5,
+      "comparison_table": [
+        { "model": "LLM Rubric", "predicted_score": 1.0, "error": -1.5, "category": "GenAI" },
+        { "model": "LLM Direct", "predicted_score": 1.0, "error": -1.5, "category": "GenAI" },
+        { "model": "LLM RAG+Rubric", "predicted_score": 1.0, "error": -1.5, "category": "GenAI" },
+        { "model": "LLM RAG", "predicted_score": 1.0, "error": -1.5, "category": "GenAI" },
+        { "model": "MiniLM (Calibrated)", "predicted_score": 3.33, "error": 0.83, "category": "Baseline Embedding" },
+        { "model": "TF-IDF (Calibrated)", "predicted_score": 3.48, "error": 0.98, "category": "Lexical Baseline" },
+        { "model": "MPNet (Calibrated)", "predicted_score": 3.90, "error": 1.40, "category": "Baseline Embedding" }
+      ],
+      "retrieved_context": [
+        {
+          "chunk_id": "queues_000",
+          "title": "Queues and FIFO Operations",
+          "snippet": "A queue is an abstract data structure adhering strictly to the First-In, First-Out (FIFO) principle. Elements enter at the rear (enqueue) and exit at the front (dequeue). In contrast, Last-In, First-Out (LIFO) governs stack behavior."
+        }
+      ],
+      "individual_outputs": {
+        "tfidf_calibrated": {
+          "score": 3.48,
+          "cosine_similarity": 0.52,
+          "analysis": "Fooled by exact token overlap with 'first', 'in', 'out', and 'list'. Assigns an unjustified passing mark."
+        },
+        "mpnet_calibrated": {
+          "score": 3.90,
+          "cosine_similarity": 0.68,
+          "analysis": "Severe over-scoring: Bi-encoder representations fail to recognize that replacing 'first' with 'last' inverts the entire computer science definition."
+        },
+        "minilm_calibrated": {
+          "score": 3.33,
+          "cosine_similarity": 0.58,
+          "analysis": "Over-scores due to semantic topic closeness without structural logic understanding."
+        },
+        "llm_rag": {
+          "score": 1.0,
+          "reasoning": "Retrieved context confirms queues are strictly First-In First-Out (FIFO). The student states 'first in last out' (FILO/LIFO), which defines a stack, not a queue."
+        },
+        "llm_direct": {
+          "score": 1.0,
+          "reasoning": "The student incorrectly identifies the defining principle of a queue as 'first in last out' (which describes a stack) rather than 'first in first out'. While comparing it to a list shows minimal data structure context, the core definition is wrong."
+        },
+        "llm_rag_rubric": {
+          "score": 1.0,
+          "criterion_scores": {
+            "correctness": 0.5,
+            "completeness": 1.0,
+            "relevance": 3.0,
+            "understanding": 0.5,
+            "clarity": 3.0
+          },
+          "strengths": [
+            "Shows minimal awareness of ordered sequential data structures."
+          ],
+          "missing_concepts": [
+            "First-in, first-out (FIFO) principle",
+            "Core queue operations (enqueue and dequeue)"
+          ],
+          "errors": [
+            "Stated 'first in last out' (LIFO), which describes a stack, completely inverting the queue discipline."
+          ],
+          "feedback": "You wrote 'first in last out', which describes a stack. A queue strictly operates on the 'first in, first out' (FIFO) principle, like a waiting line.",
+          "reasoning": "The answer confuses the fundamental operational principle of a queue with a stack, resulting in limited correctness."
+        },
+        "llm_rubric": {
+          "score": 1.0,
+          "criterion_scores": {
+            "correctness": 0.5,
+            "completeness": 1.0,
+            "relevance": 3.0,
+            "understanding": 0.5,
+            "clarity": 3.0
+          },
+          "strengths": [
+            "Identifies queue in relation to sequential linear data structures."
+          ],
+          "missing_concepts": [
+            "First-In, First-Out (FIFO) property",
+            "Enqueue and dequeue operations"
+          ],
+          "errors": [
+            "Defined queue as First-In Last-Out (FILO/LIFO)."
+          ],
+          "feedback": "A queue follows First-In, First-Out (FIFO), not First-In, Last-Out (which defines a stack). Be sure to also mention the primary operations (enqueue and dequeue).",
+          "reasoning": "The defining core concept is inverted. Despite technical vocabulary, the conceptual error warrants a score of 1.0."
+        }
+      }
+    },
+    {
+      "case_id": "case_3",
+      "row_id": "dev_008",
+      "question_id": "8.7",
+      "theme": "Algorithmic Partial Credit / Incomplete Procedure",
+      "evaluator_note": "Shows the unique diagnostic power of Rubric grading on multi-step procedures. The student correctly implements search traversal via popping, but omits the second mandatory phase (preserving and restoring original stack elements). Baselines award 4.25-4.42 (ignoring the omission), whereas LLM Rubric awards 3.5 with full diagnostic breakdown.",
+      "question": "What operations would you need to perform to find a given element on a stack?",
+      "reference_answer": "Pop all the elements and store them on another stack until the element is found, then push back all the elements on the original stack.",
+      "student_answer": "if top item != given element pop the stack. Repeat until item is found or stack is empty",
+      "human_score": 3.5,
+      "comparison_table": [
+        { "model": "LLM Rubric", "predicted_score": 3.5, "error": 0.0, "category": "GenAI" },
+        { "model": "LLM RAG+Rubric", "predicted_score": 3.5, "error": 0.0, "category": "GenAI" },
+        { "model": "LLM Direct", "predicted_score": 3.0, "error": -0.5, "category": "GenAI" },
+        { "model": "LLM RAG", "predicted_score": 3.0, "error": -0.5, "category": "GenAI" },
+        { "model": "MiniLM (Calibrated)", "predicted_score": 4.25, "error": 0.75, "category": "Baseline Embedding" },
+        { "model": "TF-IDF (Calibrated)", "predicted_score": 4.38, "error": 0.88, "category": "Lexical Baseline" },
+        { "model": "MPNet (Calibrated)", "predicted_score": 4.42, "error": 0.92, "category": "Baseline Embedding" }
+      ],
+      "retrieved_context": [
+        {
+          "chunk_id": "stacks_000",
+          "title": "Stack Operations and Preservation",
+          "snippet": "Stacks only allow direct access to the top element. Non-destructive search requires repeatedly popping elements into an auxiliary stack until the target is located, followed by pushing elements back to restore the stack's initial state."
+        }
+      ],
+      "individual_outputs": {
+        "tfidf_calibrated": {
+          "score": 4.38,
+          "cosine_similarity": 0.74,
+          "analysis": "Inflated score: High keyword matching on 'top', 'element', 'pop', 'stack', 'found', 'empty'. Cannot tell that destructive popping occurs."
+        },
+        "mpnet_calibrated": {
+          "score": 4.42,
+          "cosine_similarity": 0.77,
+          "analysis": "Over-scores by missing algorithmic completeness."
+        },
+        "minilm_calibrated": {
+          "score": 4.25,
+          "cosine_similarity": 0.73,
+          "analysis": "Over-scores because the student sounds technically confident and matches the search loop."
+        },
+        "llm_rag": {
+          "score": 3.0,
+          "reasoning": "The student formulates valid search inspection logic, but omits preserving popped elements on an auxiliary stack and restoring them to prevent stack data loss."
+        },
+        "llm_direct": {
+          "score": 3.0,
+          "reasoning": "The student correctly identifies the process of inspecting and popping elements until the target is found, but fails to mention storing the popped elements and restoring them to preserve the original stack."
+        },
+        "llm_rag_rubric": {
+          "score": 3.5,
+          "criterion_scores": {
+            "correctness": 4.0,
+            "completeness": 2.5,
+            "relevance": 5.0,
+            "understanding": 4.0,
+            "clarity": 4.5
+          },
+          "strengths": [
+            "Accurately constructs the iterative pop-and-check search loop.",
+            "Specifies both exit conditions: element found or stack exhausted."
+          ],
+          "missing_concepts": [
+            "Saving popped elements to a temporary secondary stack",
+            "Restoring elements back to the original stack to maintain data integrity"
+          ],
+          "errors": [
+            "Destructive inspection: leaves popped elements lost without restoration."
+          ],
+          "feedback": "Your search logic is correct, but popping elements without storing them destroys the stack. Be sure to mention pushing items onto an auxiliary stack and restoring them afterward.",
+          "reasoning": "The answer provides valid traversal logic but omits the second half of the non-destructive stack inspection protocol, earning a balanced 3.5/5.0."
+        },
+        "llm_rubric": {
+          "score": 3.5,
+          "criterion_scores": {
+            "correctness": 4.0,
+            "completeness": 2.5,
+            "relevance": 5.0,
+            "understanding": 4.0,
+            "clarity": 4.5
+          },
+          "strengths": [
+            "Correct iterative logic checking top elements against the target.",
+            "Includes correct termination condition when stack becomes empty."
+          ],
+          "missing_concepts": [
+            "Auxiliary stack storage during search",
+            "Restoring the popped items back to original stack"
+          ],
+          "errors": [
+            "Permanently destroys stack contents during traversal."
+          ],
+          "feedback": "Good algorithmic search loop! However, remember that popping items without saving them destroys the stack. You must save popped items to an auxiliary stack and push them back.",
+          "reasoning": "Demonstrates clear understanding of search logic (Score: 3.5), but completeness is docked (2.5/5) for missing stack restoration."
+        }
+      }
+    }
+  ]
+}

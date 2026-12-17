@@ -1,2 +1,3 @@
 Method,MAE,RMSE,Pearson,Spearman,QWK,Mean Signed Error,Parse Failures,Note
 constant_dev_mean,1.0225,1.2806,,,0.0,0.0325,0,"DEV PILOT n=30, not final"
+direct,0.6833,1.147,0.8514,0.832,0.769,-0.5333,0,"DEV PILOT n=30, not final"

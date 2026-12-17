@@ -57,3 +57,20 @@ source venv/bin/activate
 ```bash
 pip install -r requirements.txt
 ```
+
+## Presentation Demo (Viva / RQ1 Comparison)
+
+To view the 7-model comparative matrix and individual demo outputs from the viva presentation:
+
+```bash
+# Terminal CLI presentation demo
+python scripts/demo_presentation.py
+
+# Or via standard demo script
+python scripts/demo.py --presentation
+
+# Inspect a specific case (1, 2, or 3)
+python scripts/demo_presentation.py --case 2
+```
+
+An interactive browser dashboard is also generated at [`results/presentation_demo.html`](results/presentation_demo.html) and detailed in [`docs/DEMO_EXPERIMENT_OUTPUTS.md`](docs/DEMO_EXPERIMENT_OUTPUTS.md).

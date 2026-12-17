@@ -43,12 +43,9 @@ from sklearn.linear_model import LinearRegression
 # Ensure project root in sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from src.baselines import calculate_tfidf_cosine
-from src.embeddings import cosine_scores
-from src.rag import retrieve_rag_context
-
 CACHE_DIR = Path("results/llm_cache")
 DEV_PATH = Path("data/processed/dev.csv")
+DEV_BASELINES_CSV = Path("results/preds_dev_baselines.csv")
 CHUNKS_PATH = Path("data/kb/chunks.csv")
 DEV_BASELINES_CSV = Path("results/preds_dev_baselines.csv")
 RAG_RUBRIC_CSV = Path("results/llm_rag_rubric_dev.csv")
@@ -61,6 +58,17 @@ def parse_args():
         "--live",
         action="store_true",
         help="Perform a single live API call if an LLM response is not cached.",
+    )
+    parser.add_argument(
+        "--presentation",
+        action="store_true",
+        help="Display the 3 presentation demo cases with full 7-model comparisons and slide metrics.",
+    )
+    parser.add_argument(
+        "--case",
+        type=int,
+        choices=[1, 2, 3],
+        help="Inspect specific case (1, 2, or 3) when running presentation demo.",
     )
     return parser.parse_args()
 
@@ -91,6 +99,8 @@ def get_or_compute_dev_baselines(dev_df: pd.DataFrame) -> pd.DataFrame:
         return merged
 
     # Compute if file does not exist
+    from src.baselines import calculate_tfidf_cosine
+    from src.embeddings import cosine_scores
     fit_corpus = list(dev_df["reference_answer"].unique()) + list(dev_df["student_answer"])
 
     # 1. TF-IDF
@@ -212,6 +222,7 @@ def print_row_demo(row, pred_tfidf, pred_minilm, pred_mpnet, chunks_dict, live=F
     print("-" * 80)
 
     # Retrieval Context (Top-3 Chunks)
+    from src.rag import retrieve_rag_context
     chunk_ids, _ = retrieve_rag_context(q, k=3)
     print(f"RETRIEVED KNOWLEDGE BASE CONTEXT (Top-3 Chunks):")
     for cid in chunk_ids:
@@ -257,6 +268,12 @@ def print_row_demo(row, pred_tfidf, pred_minilm, pred_mpnet, chunks_dict, live=F
 
 def main():
     args = parse_args()
+
+    if args.presentation:
+        from scripts.demo_presentation import run_presentation
+        run_presentation(case=args.case)
+        return
+
     if not DEV_PATH.exists():
         print(f"Error: {DEV_PATH} not found.")
         sys.exit(1)
